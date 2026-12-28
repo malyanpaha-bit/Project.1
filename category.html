@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — Shop.co</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Anton&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+  <div class="announcement">
+    <p>Зарегистрируйтесь и получите скидку 20% на первый заказ. <a href="login.html">Зарегистрироваться</a></p>
+    <button class="announcement__close" type="button" aria-label="Close announcement">&times;</button>
+  </div>
+  <header class="header">
+    <div class="container header__top">
+      <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+      <a class="logo" href="index.html">SHOP.CO</a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="category.html">Каталог <i class="fa-solid fa-chevron-down"></i></a></li>
+          <li><a href="category.html?category=shirts">Распродажа</a></li>
+          <li><a href="category.html?category=tshirts">Новинки</a></li>
+          <li><a href="category.html">Бренды</a></li>
+        </ul>
+      </nav>
+      <form class="search-form" id="search-form" action="category.html" method="get" role="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" name="q" placeholder="Поиск товаров..." autocomplete="off" />
+      </form>
+      <ul class="user-nav">
+        <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+        <li style="position:relative;">
+          <a href="cart.html"><i class="fa-solid fa-bag-shopping"></i><span id="cart-count" style="display:none; position:absolute; top:-5px; right:-10px; background:#f33; color:white; border-radius:50%; font-size:10px; width:18px; height:18px; align-items:center; justify-content:center;">0</span></a>
+        </li>
+        <li><a href="#modal-auth" id="account-btn" aria-label="Личный кабинет"><i class="fa-regular fa-circle-user"></i></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:30px; padding-bottom:60px;">
+    <nav class="breadcrumbs" style="margin-bottom:20px; font-size:13px; color:#777;">
+      <a href="index.html">Главная</a> <i class="fa-solid fa-chevron-right" style="font-size:10px; margin:0 8px;"></i> <span style="color:#000;">Каталог</span>
+    </nav>
+    <div style="display:grid; grid-template-columns: 250px 1fr; gap: 30px;">
+      <aside class="filters" style="border:1px solid #eee; border-radius:16px; padding:20px;">
+        <h3 style="margin-top:0; font-size:18px;">Фильтры <i class="fa-solid fa-sliders" style="float:right;"></i></h3>
+        <div style="margin-bottom:20px;">
+          <p style="font-weight:600; margin-bottom:10px;">Цена</p>
+          <input type="range" id="price-range" min="0" max="300" value="300" style="width:100%; accent-color:#000; cursor:pointer;" />
+        </div>
+        <div style="margin-bottom:20px;">
+          <p style="font-weight:600; margin-bottom:10px;">Цвета</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="category.html" style="width:24px; height:24px; border-radius:50%; background:#8e2b2b; display:inline-block; border:1px solid #ddd;" title="Red"></a>
+            <a href="category.html" style="width:24px; height:24px; border-radius:50%; background:#2c4c7c; display:inline-block; border:1px solid #ddd;" title="Blue"></a>
+            <a href="category.html" style="width:24px; height:24px; border-radius:50%; background:#2d5236; display:inline-block; border:1px solid #ddd;" title="Green"></a>
+            <a href="category.html" style="width:24px; height:24px; border-radius:50%; background:#1c1c1e; display:inline-block; border:1px solid #ddd;" title="Black"></a>
+          </div>
+        </div>
+        <div style="margin-bottom:20px;">
+          <p style="font-weight:600; margin-bottom:10px;">Размер</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="padding:6px 14px; background:#f0f0f0; border-radius:16px; font-size:12px; cursor:pointer;">Маленький</span>
+            <span style="padding:6px 14px; background:#f0f0f0; border-radius:16px; font-size:12px; cursor:pointer;">Средний</span>
+            <span style="padding:6px 14px; background:#000; color:#fff; border-radius:16px; font-size:12px; cursor:pointer;">Большой</span>
+            <span style="padding:6px 14px; background:#f0f0f0; border-radius:16px; font-size:12px; cursor:pointer;">Очень большой</span>
+          </div>
+        </div>
+        <a class="btn" href="category.html" style="width:100%; font-size:13px; padding:10px; display:block; text-align:center;">Сбросить фильтры</a>
+      </aside>
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <h1 style="font-family:var(--font-head); font-size:28px; margin:0;">Каталог</h1>
+          <span style="font-size:13px; color:#777;">Показаны все товары</span>
+        </div>
+        <ul class="products__list" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;">
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer__bar">
+      <p>Shop.co © 2000–2026, Все права защищены</p>
+      <p class="payment-icons" aria-label="Доступные способы оплаты">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <i class="fa-brands fa-cc-apple-pay"></i>
+      </p>
+    </div>
+  </footer>
+ 
+  <script src="js/products.js"></script>
+<script src="js/category.js"></script>
+<script src="js/category-api.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

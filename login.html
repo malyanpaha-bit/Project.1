@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Личный кабинет — Shop.co</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Anton&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+  </head>
+  <body>
+    <div class="announcement">
+      <p>
+        Зарегистрируйтесь и получите скидку 20% на первый заказ.
+        <a href="#register">Зарегистрироваться</a>
+      </p>
+      <button class="announcement__close" type="button" aria-label="Close announcement">
+        &times;
+      </button>
+    </div>
+    <header class="header" id="top">
+      <div class="container header__top">
+        <button class="menu-toggle" type="button" aria-label="Open menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <a class="logo" href="index.html">SHOP.CO</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="category.html">Каталог <i class="fa-solid fa-chevron-down"></i></a></li>
+            <li><a href="category.html?category=shirts">Распродажа</a></li>
+            <li><a href="category.html?category=tshirts">Новинки</a></li>
+            <li><a href="category.html">Бренды</a></li>
+          </ul>
+        </nav>
+        <form class="search-form" id="search-form" action="category.html" method="get" role="search">
+          <label class="visually-hidden" for="site-search">Поиск товаров</label>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            id="site-search"
+            type="search"
+            name="q"
+            placeholder="Поиск товаров..."
+            autocomplete="off"
+          />
+        </form>
+        <ul class="user-nav">
+          <li>
+            <a href="category.html" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html" aria-label="Корзина покупок" style="position:relative;">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span id="cart-count" style="display: none; position: absolute; top: -5px; right: -10px; background: #f33; color: white; border-radius: 50%; font-size: 10px; width: 18px; height: 18px; align-items: center; justify-content: center;">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="login.html" aria-label="Личный кабинет">
+              <i class="fa-regular fa-circle-user"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+    <main class="account-page container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Главная</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span>Личный кабинет</span>
+      </nav>
+      <h1 class="account-page__title">Добро пожаловать в Shop.co</h1>
+      <p class="account-page__intro">
+      </p>
+      <div class="account-layout">
+        <section class="account-card" aria-labelledby="signin-title">
+          <h2 id="signin-title">Войти</h2>
+          <p class="account-card__text">С возвращением! Введите свои данные.</p>
+          <form class="account-form" id="login-form" action="index.html" method="get">
+            <p class="account-form__field">
+              <label for="login-email">Адрес электронной почты</label>
+              <input
+                id="login-email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </p>
+            <p class="account-form__field">
+              <label for="login-password">Пароль</label>
+              <input
+                id="login-password"
+                type="password"
+                name="password"
+                placeholder="Введите пароль"
+                autocomplete="current-password"
+                required
+              />
+            </p>
+            <p class="account-form__options">
+              <label class="checkbox-label">
+                <input type="checkbox" name="remember" />
+                <span>Запомнить меня</span>
+              </label>
+              <a href="#register">Забыли пароль?</a>
+            </p>
+            <button class="btn account-form__submit" type="submit">Войти</button>
+          </form>
+          <p class="account-card__switch">
+            Нет аккаунта? <a href="#register">Зарегистрироваться</a>
+          </p>
+        </section>
+        <section class="account-card" id="register" aria-labelledby="register-title">
+          <h2 id="register-title">Создать аккаунт</h2>
+          <p class="account-card__text">Создайте аккаунт, чтобы пользоваться всеми возможностями магазина.</p>
+
+          <form class="account-form" id="register-form" action="index.html" method="get">
+            <p class="account-form__field">
+              <label for="reg-name">Имя и фамилия</label>
+              <input
+                id="reg-name"
+                type="text"
+                name="name"
+                placeholder="Ваше имя"
+                autocomplete="name"
+                required
+              />
+            </p>
+            <p class="account-form__field">
+              <label for="reg-email">Адрес электронной почты</label>
+              <input
+                id="reg-email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </p>
+            <p class="account-form__field">
+              <label for="reg-password">Пароль</label>
+              <input
+                id="reg-password"
+                type="password"
+                name="password"
+                placeholder="Придумайте пароль"
+                autocomplete="new-password"
+                required
+              />
+            </p>
+            <p class="account-form__field">
+              <label for="reg-password-repeat">Confirm password</label>
+              <input
+                id="reg-password-repeat"
+                type="password"
+                name="password_repeat"
+                placeholder="Repeat your password"
+                autocomplete="new-password"
+                required
+              />
+            </p>
+            <label class="checkbox-label account-form__terms">
+              <input type="checkbox" name="terms" required />
+              <span>
+                I agree to the <a href="index.html">Terms of Service</a> and
+                <a href="index.html">Политика конфиденциальности</a>.
+              </span>
+            </label>
+            <button class="btn account-form__submit" type="submit">
+              Создать аккаунт
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer__bar">
+        <p>Shop.co © 2000–2026, Все права защищены</p>
+        <a href="#top">Наверх</a>
+      </div>
+    </footer>
+
+  </body>
+</html>
